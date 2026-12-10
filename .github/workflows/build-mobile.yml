@@ -1,0 +1,126 @@
+name: Build Android & iOS (Unsigned)
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "**.md"
+  workflow_dispatch:
+    inputs:
+      api_base:
+        description: "后端 App API 地址 (--dart-define=HEARTNOTE_API)"
+        required: false
+        default: "https://heartnote-app.leruiyun.com/api/v1/app"
+        type: string
+      build_android:
+        description: "打包 Android 无签名 APK"
+        required: false
+        default: true
+        type: boolean
+      build_ios:
+        description: "打包 iOS 无签名 IPA (--no-codesign)"
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DEFAULT_API_BASE: "https://heartnote-app.leruiyun.com/api/v1/app"
+
+jobs:
+  build-android:
+    name: Build Android APK (Unsigned)
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_android }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Setup Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Verify Flutter environment
+        run: flutter --version
+
+      - name: Install dependencies & generate l10n
+        run: |
+          flutter pub get
+          flutter gen-l10n
+
+      - name: Build Android Release APK (Unsigned / Debug-signed)
+        env:
+          API_BASE: ${{ inputs.api_base || env.DEFAULT_API_BASE }}
+        run: |
+          echo "Using HEARTNOTE_API=$API_BASE"
+          flutter build apk --release --dart-define="HEARTNOTE_API=$API_BASE"
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk dist/heartnote-android-unsigned.apk
+          ls -lh dist/heartnote-android-unsigned.apk
+
+      - name: Upload Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: heartnote-android-unsigned-apk
+          path: dist/heartnote-android-unsigned.apk
+          retention-days: 30
+          if-no-files-found: error
+
+  build-ios:
+    name: Build iOS IPA (Unsigned)
+    runs-on: macos-latest
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_ios }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Verify Flutter & Xcode environment
+        run: |
+          flutter --version
+          xcodebuild -version
+
+      - name: Install dependencies & generate l10n
+        run: |
+          flutter pub get
+          flutter gen-l10n
+
+      - name: Build iOS Release (No Codesign)
+        env:
+          API_BASE: ${{ inputs.api_base || env.DEFAULT_API_BASE }}
+        run: |
+          echo "Using HEARTNOTE_API=$API_BASE"
+          flutter build ios --release --no-codesign --dart-define="HEARTNOTE_API=$API_BASE"
+
+      - name: Package Unsigned IPA
+        run: |
+          mkdir -p build/ipa/Payload dist
+          cp -r build/ios/iphoneos/Runner.app build/ipa/Payload/
+          (cd build/ipa && zip -qr ../../dist/heartnote-ios-unsigned.ipa Payload)
+          ls -lh dist/heartnote-ios-unsigned.ipa
+
+      - name: Upload iOS IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: heartnote-ios-unsigned-ipa
+          path: dist/heartnote-ios-unsigned.ipa
+          retention-days: 30
+          if-no-files-found: error
