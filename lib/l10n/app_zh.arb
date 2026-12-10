@@ -1,0 +1,283 @@
+{
+    "@@locale": "zh",
+    "brand": "悄悄说",
+    "mentorBrand": "悄悄说 · 导师端",
+    "welcome": "有些话不必说给所有人听，留在这里就好",
+    "topics": "心事",
+    "topicPool": "话题池",
+    "replies": "回信记录",
+    "mentors": "导师",
+    "relax": "轻解压",
+    "mentorCenter": "导师中心",
+    "myAccount": "我的",
+    "notifications": "消息",
+    "compose": "写下悄悄话",
+    "writeNote": "写悄悄话",
+    "noNotifications": "暂无消息",
+    "emptyPool": "暂无待倾听话题",
+    "emptyTopics": "还没有写下的悄悄话",
+    "listen": "待倾听心声",
+    "privateListener": "倾诉者身份已脱敏，请温和回应",
+    "userSlogan": "把心事轻轻放下，每一次倾诉都会被温柔守候",
+    "privateSeal": "私密封存",
+    "noReplies": "暂无回信",
+    "reviewFeedback": "查看回信进度与评审反馈",
+    "editReply": "修改回信",
+    "resubmitReply": "修改并重新提交",
+    "noMentors": "暂无认证导师",
+    "listeningMentors": "倾听导师",
+    "mentorCaption": "用心回应每一份信任",
+    "takingTopics": "接受新话题",
+    "timeCapsule": "时光慢递",
+    "switchUser": "切换到用户端",
+    "switchMentor": "切换到导师端",
+    "signOut": "退出登录",
+    "emptyCredentials": "请输入手机号和密码",
+    "passwordLogin": "密码登录",
+    "phone": "手机号",
+    "password": "密码",
+    "signingIn": "正在登录…",
+    "signIn": "进入悄悄说",
+    "retry": "重试",
+    "previous": "上一页",
+    "next": "下一页",
+    "pageNumber": "第 {page} 页",
+    "@pageNumber": {
+        "placeholders": {
+            "page": {
+                "type": "int"
+            }
+        }
+    },
+    "cancel": "取消",
+    "confirm": "确认",
+    "missingTopic": "请填写标题与正文",
+    "title": "标题",
+    "notePrompt": "写下此刻的想法与困扰",
+    "category": "话题分类",
+    "mood": "此刻心情",
+    "sealedOnly": "仅自己私密封存",
+    "openToMentors": "允许认证导师倾听回信",
+    "submitting": "正在提交…",
+    "publish": "发表悄悄话",
+    "mentorTopic": "倾听话题",
+    "topicDetail": "悄悄话详情",
+    "followUp": "补充倾诉",
+    "replyFrom": "{mentor}的回信",
+    "@replyFrom": {
+        "placeholders": {
+            "mentor": {
+                "type": "String"
+            }
+        }
+    },
+    "rated": "已评价 {score} 星",
+    "@rated": {
+        "placeholders": {
+            "score": {
+                "type": "Object"
+            }
+        }
+    },
+    "stars": "{score} 星",
+    "@stars": {
+        "placeholders": {
+            "score": {
+                "type": "Object"
+            }
+        }
+    },
+    "replyMinimum": "撰写回信（至少 {minimum} 字）",
+    "@replyMinimum": {
+        "placeholders": {
+            "minimum": {
+                "type": "int"
+            }
+        }
+    },
+    "writeReply": "撰写回信",
+    "confirmClose": "结束这个话题？",
+    "finish": "结束",
+    "closeTopic": "结束话题",
+    "moodCheckin": "今日心情晴雨表",
+    "pastWeek": "近七日",
+    "relaxCaption": "慢下来深呼吸，把紧绷与烦闷轻轻卸在这里",
+    "relaxUnavailable": "暂无可用的解压工具",
+    "breathing": "静心呼吸",
+    "breathingEntryCaption": "跟随节奏放慢呼吸，给自己片刻安静。",
+    "inhale": "轻轻吸气",
+    "hold": "屏住呼吸",
+    "exhale": "慢慢呼气",
+    "seconds": "{count} 秒",
+    "@seconds": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "startBreathing": "开始呼吸引导",
+    "logBreathing": "结束并记录",
+    "finishBreathingTitle": "结束这次呼吸练习？",
+    "continueBreathing": "继续练习",
+    "totalUnavailable": "累计时长暂不可用",
+    "breathingTotal": "累计静心 {count} 秒",
+    "@breathingTotal": {
+        "placeholders": {
+            "count": {
+                "type": "Object"
+            }
+        }
+    },
+    "shredder": "烦恼碎纸机",
+    "shredderEntryCaption": "写下此刻的烦恼，给自己留一点空间。",
+    "shredPrivacy": "提交后界面会清空。内容仅平台授权管理员可查阅。",
+    "writeWorry": "写下烦恼",
+    "shred": "投入碎纸机清零",
+    "worryCleared": "已清空输入框",
+    "writeAnotherWorry": "再写一条",
+    "warmQuote": "暖心回响签",
+    "newQuote": "换一签",
+    "resonated": "已共鸣",
+    "resonate": "有共鸣",
+    "missingCapsule": "请填写标题和信件正文",
+    "stillSealed": "信件仍在封存中",
+    "close": "关闭",
+    "futureSelf": "写给未来的自己",
+    "futureCaption": "写一封信封存给未来的自己",
+    "letterTitle": "信件标题",
+    "letterBody": "信件正文",
+    "sealDuration": "封存时间",
+    "days": "{count} 天",
+    "@days": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "sealLetter": "封存信件",
+    "availableLetter": "可拆阅",
+    "sealedUntil": "封存中 · {date}",
+    "@sealedUntil": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "catWork": "工作学习",
+    "catLove": "亲密关系",
+    "catFamily": "家庭人际",
+    "catEmotion": "情绪压力",
+    "catGrowth": "自我成长",
+    "moodAnxious": "焦虑",
+    "moodConfused": "迷茫",
+    "moodLow": "低落",
+    "moodStressed": "压力",
+    "moodCalm": "平静",
+    "moodHappy": "晴朗",
+    "waitingReply": "待首回",
+    "replied": "已回复",
+    "newFollowUp": "有新追问",
+    "closedState": "已结贴",
+    "pendingReview": "待评审",
+    "approved": "已送达",
+    "rejected": "需修改",
+    "justNow": "刚刚",
+    "minutesAgo": "{count}分钟前",
+    "@minutesAgo": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "hoursAgo": "{count}小时前",
+    "@hoursAgo": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "daysAgo": "{count}天前",
+    "@daysAgo": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "language": "界面语言",
+    "invalidCredentials": "手机号或密码错误",
+    "networkError": "无法连接服务，请检查网络和服务地址",
+    "timeout": "连接超时，请重试",
+    "invalidResponse": "服务响应异常",
+    "requestError": "请求未完成",
+    "expired": "请重新登录",
+    "forbidden": "当前账号无权执行此操作",
+    "notFound": "找不到该记录",
+    "conflict": "记录已更新，请刷新后重试",
+    "serverError": "服务暂不可用",
+    "replyDelivered": "你收到一封导师回信",
+    "replyDeliveredDetail": "打开悄悄话查看回信",
+    "replyNeedsRevision": "回信需要修改",
+    "capsuleUnlocked": "时光慢递到了",
+    "capsuleUnlockedDetail": "写给自己的信已经可以拆阅",
+    "poolAll": "全部待处理",
+    "sealedTopicHint": "正文仅你可见，导师话题池不会出现这条悄悄话。",
+    "openTopicHint": "发表后，符合条件的导师可以在话题池看到这条悄悄话。",
+    "poolSearchAction": "查询",
+    "poolSearch": "搜索标题、正文或脱敏代号",
+    "poolRefresh": "刷新",
+    "poolVisibility": "仅显示向你开放且待首回或有新追问的话题。",
+    "filter": "筛选",
+    "reset": "重置",
+    "clear": "清空",
+    "activeFilters": "已选条件",
+    "allCategories": "全部分类",
+    "publishTime": "发布时间",
+    "submitTime": "提交时间",
+    "sortBy": "排序方式",
+    "ratingFeedback": "服务评分反馈",
+    "filterLabelCategory": "分类",
+    "filterLabelStatus": "状态",
+    "filterLabelTime": "时间",
+    "filterLabelSort": "排序",
+    "filterLabelRating": "评分",
+    "allStatusLabel": "全部状态",
+    "followUpShort": "有追问",
+    "timeAll": "全部时间",
+    "timeToday": "今天",
+    "time3d": "近3天",
+    "time7d": "近7天",
+    "time30d": "近30天",
+    "sortLatest": "最新发布",
+    "sortActive": "最新活跃",
+    "sortEarliest": "最早发布",
+    "sortUrgent": "紧急优先",
+    "ratingAll": "全部评分",
+    "ratingRated": "已获评分",
+    "ratingUnrated": "待评价",
+    "ratingHigh": "4~5星好评",
+    "ratingLow": "1~3星待改进",
+    "replySearch": "搜索回信内容、话题标题或编号",
+    "allStatus": "全部",
+    "topicSearch": "搜索悄悄话标题或内容",
+    "mentorSearch": "搜索导师姓名、擅长领域或简介",
+    "capsuleSearch": "搜索信件标题或已开启正文",
+    "acceptingOpen": "接单中",
+    "acceptingPaused": "休息中",
+    "sortRating": "综合评分",
+    "sortReplies": "回复最多",
+    "capsuleSealed": "封存中",
+    "capsuleUnlockedStatus": "已开启",
+    "unread": "未读",
+    "read": "已读",
+    "noCapsules": "还没有封存的时光信件",
+    "filterTitle": "筛选条件",
+    "confirmFilter": "确认筛选",
+    "mentorFallbackInitial": "导",
+    "userFallbackInitial": "心"
+}

@@ -1,0 +1,6 @@
+arb-dir: lib/l10n
+template-arb-file: app_zh.arb
+output-localization-file: app_localizations.dart
+preferred-supported-locales: [zh]
+# Flutter 3.50 still emits these legacy framework delegates for TDesign widgets.
+header: '// ignore_for_file: deprecated_member_use'
